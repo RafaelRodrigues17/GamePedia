@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-sm p-4" style="max-width: 500px; width: 100%;">
+        <h2 class="text-center mb-4">📝 Cadastro</h2>
+        <form method="POST" action="{{ url_for('cadastro') }}">
+            <div class="mb-3">
+                <label class="form-label">Nome de Usuário</label>
+                <input type="text" class="form-control" name="usuario" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">E-mail</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Senha</label>
+                <input type="password" class="form-control" name="senha" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirmar Senha</label>
+                <input type="password" class="form-control" name="confirmar_senha" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+        </form>
+        <div class="text-center mt-3">
+            <small>Já tem conta? <a href="{{ url_for('login') }}">Faça login</a></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

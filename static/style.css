@@ -1,0 +1,28 @@
+body {
+    background-color: #f8f9fa;
+}
+.navbar {
+    background-color: #343a40;
+}
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+.carousel-item img {
+    max-height: 500px;
+    object-fit: cover; 
+    width: 100%;
+}
+.game-title {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+footer {
+    background-color: #343a40;
+    color: #ffffff;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 40px;
+}

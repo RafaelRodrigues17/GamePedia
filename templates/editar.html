@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="text-center">Editar Videogame</h2>
+
+<form method="POST" action="{{ url_for('editar', id=jogo[0]) }}" class="mt-4">
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" class="form-control" name="nome" value="{{ jogo[1] }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fabricante</label>
+        <input type="text" class="form-control" name="fabricante" value="{{ jogo[2] }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ano</label>
+        <input type="number" class="form-control" name="ano" value="{{ jogo[3] }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Preço</label>
+        <input type="text" class="form-control" name="preco" value="{{ jogo[4] }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Unidades Vendidas</label>
+        <input type="text" class="form-control" name="unidades" value="{{ jogo[5] }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Imagem (URL)</label>
+        <input type="url" class="form-control" name="imagem" value="{{ jogo[6] }}" required>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
