@@ -1,5 +1,13 @@
 {% extends "layout.html" %}
 {% block content %}
+
+{% if not is_admin %}
+<div class="alert alert-danger">
+    <strong>Acesso Negado!</strong> Apenas administradores podem editar videogames.
+</div>
+<a href="{{ url_for('home') }}" class="btn btn-secondary">Voltar</a>
+{% else %}
+
 <h2 class="text-center">Editar Videogame</h2>
 
 <form method="POST" action="{{ url_for('editar', id=jogo[0]) }}" class="mt-4">
@@ -28,6 +36,9 @@
         <input type="url" class="form-control" name="imagem" value="{{ jogo[6] }}" required>
     </div>
     <button type="submit" class="btn btn-success">Salvar Alterações</button>
-    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancelar</a>
 </form>
+
+{% endif %}
+
 {% endblock %}

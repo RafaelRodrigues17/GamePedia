@@ -2,11 +2,22 @@
 {% block content %}
 <h1 class="text-center mb-4">Descubra o Mundo dos Videogames</h1>
 
+{% if is_admin %}
+<div class="alert alert-info d-flex align-items-center">
+    <span class="fs-4 me-2">🔧</span>
+    <div>
+        <strong>Modo Administrador</strong> - Você pode adicionar, editar e excluir videogames.
+    </div>
+</div>
+{% endif %}
+
+{% if is_admin %}
 <div class="text-center mb-4">
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addGameModal">
         ➕ Adicionar Videogame
     </button>
 </div>
+{% endif %}
 
 <!-- Cards -->
 <div class="row">
@@ -16,11 +27,12 @@
             <img src="{{ jogo[6] }}" class="card-img-top" alt="Imagem de {{ jogo[1] }}">
             <div class="card-body">
                 <h5 class="card-title text-center">{{ jogo[1] }}</h5>
-                <p>Fabricante: {{ jogo[2] }}</p>
-                <p>Ano de lançamento: {{ jogo[3] }}</p>
-                <p>Unidades vendidas: {{ jogo[5] }}</p>
-                <p>Preço de lançamento: {{ jogo[4] }}</p>
+                <p><strong>Fabricante:</strong> {{ jogo[2] }}</p>
+                <p><strong>Ano de lançamento:</strong> {{ jogo[3] }}</p>
+                <p><strong>Unidades vendidas:</strong> {{ jogo[5] }}</p>
+                <p><strong>Preço de lançamento:</strong> {{ jogo[4] }}</p>
 
+                {% if is_admin %}
                 <div class="d-flex justify-content-between mt-3">
                     <!-- Botão Editar -->
                     <a href="{{ url_for('editar', id=jogo[0]) }}" class="btn btn-sm btn-primary">✏️ Editar</a>
@@ -28,13 +40,19 @@
                     <a href="{{ url_for('deletar', id=jogo[0]) }}" class="btn btn-sm btn-danger"
                        onclick="return confirm('Tem certeza que deseja excluir este videogame?')">🗑️ Excluir</a>
                 </div>
+                {% else %}
+                <div class="mt-3 text-center">
+                    <span class="badge bg-secondary">👀 Modo Visualização</span>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
     {% endfor %}
 </div>
 
-<!-- Modal Adicionar -->
+<!-- Modal Adicionar (só aparece para admin) -->
+{% if is_admin %}
 <div class="modal fade" id="addGameModal" tabindex="-1" aria-labelledby="addGameModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -77,5 +95,6 @@
     </div>
   </div>
 </div>
+{% endif %}
 
 {% endblock %}

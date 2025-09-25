@@ -26,3 +26,85 @@ footer {
     text-align: center;
     margin-top: 40px;
 }
+
+/* Box Shadow mais presente e impactante para os cards */
+.card {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Efeito adicional para dar mais profundidade */
+.card-body {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Sombra mais forte para o modal e cards de login/cadastro */
+.modal-content {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: 15px;
+}
+
+.card.shadow-sm {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 15px;
+    border: none;
+}
+
+.card.shadow-sm:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2) !important;
+    transform: translateY(-3px);
+}
+
+/* Efeito de sombra para os botões também */
+.btn {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    box-shadow: 0 3px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+}
+
+.btn-success {
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.3);
+}
+
+.btn-success:hover {
+    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+}
+
+/* Sombra para o navbar também */
+.navbar {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Efeito de sombra para as alertas */
+.alert {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+}
